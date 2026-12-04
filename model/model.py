@@ -13,14 +13,24 @@ class Model:
         Quindi il grafo avrà solo i nodi che appartengono almeno ad una tratta, non tutti quelli disponibili.
         :param year: anno limite fino al quale selezionare le tratte da includere.
         """
-        # TODO
+        self.G.clear()  # ogni "Calcola tratte" riparte da un grafo vuoto
+
+        stazioni = DAO.get_stazioni()
+        tratte = DAO.get_tratte(year)
+        if stazioni is None or tratte is None:
+            return
+
+        for id1, id2 in tratte:
+            self.G.add_edge(stazioni[id1], stazioni[id2])
+
+
 
     def get_nodes(self):
         """
         Restituisce la lista delle stazioni presenti nel grafo.
         :return: lista delle stazioni presenti nel grafo.
         """
-        # TODO
+        return list(self.G.nodes())
 
     def get_num_neighbors(self, node):
         """
@@ -28,14 +38,14 @@ class Model:
         :param node: una stazione (cioè un nodo del grafo)
         :return: numero di vicini diretti del nodo indicato
         """
-        # TODO
+        return self.G.degree(node)
 
     def get_num_connected_components(self):
         """
         Restituisce il numero di componenti connesse del grafo.
         :return: numero di componenti connesse
         """
-        # TODO
+        return nx.number_connected_components(self.G)
 
     def get_reachable(self, start):
         """
