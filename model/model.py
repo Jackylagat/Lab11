@@ -64,4 +64,29 @@ class Model:
         return a
         """
 
-        # TODO
+        a = self.get_reachable_bfs_tree(start)
+        b = self.get_reachable_recursive(start)
+
+        return a
+
+
+    def get_reachable_bfs_tree(self, start):
+        bfs_tree = nx.bfs_tree(self.G, start)
+        nodi = list(bfs_tree.nodes())
+        nodi.remove(start)
+        return nodi
+
+
+    def get_reachable_recursive(self, start):
+        visitati = []
+        self._ricorsione(start, visitati)
+        visitati.remove(start)
+        return visitati
+
+
+    def _ricorsione(self, nodo, visitati):
+        if nodo in visitati:
+            return
+        visitati.append(nodo)
+        for vicino in self.G.neighbors(nodo):
+            self._ricorsione(vicino, visitati)

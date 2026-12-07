@@ -1,6 +1,5 @@
 from database.DB_connect import DBConnect
 from model.stazione import Stazione
-from model.tratta import Tratta
 
 class DAO:
     """
@@ -9,9 +8,12 @@ class DAO:
     @staticmethod
     def get_stazioni():
         cnx = DBConnect.get_connection()
+        if cnx is None:
+            print("Connessione al database fallita")
+            return None
         cursor = cnx.cursor(dictionary=True)
         result = {}
-        query = "SELECT * FROM stazione"
+        query = """SELECT * FROM stazione"""
         try:
             cursor.execute(query)
             for row in cursor:
@@ -38,9 +40,9 @@ class DAO:
             return None
         cursor = cnx.cursor(dictionary=True)
         result = []
-        query = ("SELECT id_stazione1, id_stazione2"
-                 "FROM tratta"
-                 "WHERE anno <= %s")
+        query = ("""SELECT id_stazione1, id_stazione2
+                 FROM tratta
+                 WHERE anno <= %s""")
         try:
             cursor.execute(query, (year,))
             for row in cursor:
